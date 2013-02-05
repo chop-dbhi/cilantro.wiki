@@ -1,5 +1,3 @@
-# Models
-
 Currently all models in Cilantro correspond to some persisted object on the server. All model classes have the  `Model` suffix to differentiate them from view classes.
 
 _All endpoints mentioned assume use of Serrano and are mounted at `/api`._
