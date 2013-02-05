@@ -30,4 +30,8 @@ _All endpoints mentioned assume use of Serrano and are mounted at `/api`._
 
 ### DataContext
 
-- Model: `FilterModel`
+- Model: `NamedFilterModel`
+- Collection: `NamedFilterCollection`
+- Node Model: `FilterModel`
+    - Strictly corresponds to the query conditions for the query
+- URL: `/api/contexts/`
