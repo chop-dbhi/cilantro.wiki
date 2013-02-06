@@ -2,15 +2,16 @@ Currently all models in Cilantro correspond to some persisted object on the serv
 
 _All endpoints mentioned assume use of Serrano and are mounted at `/api`._
 
-### DataConcept
+## Concept Models/Collections
+
+### ConceptCollection
 
 - Model: `ConceptModel`
-- Collection: `ConceptCollection`
 - URL: `/api/concepts/`
 
 **Capabilities**
 
-- Search via `q=...` param on collection
+- Search via `q=...` param
 - Convenience methods for returning a filtered set of _formatter-enabled_ vs. _query-enabled_ concepts
     - See https://github.com/cbmi/avocado/issues/68 and https://github.com/cbmi/avocado/issues/69
 
@@ -18,20 +19,24 @@ _All endpoints mentioned assume use of Serrano and are mounted at `/api`._
 
 - Use `embed=0` to prevent fetching a redundant set of fields (see https://github.com/cbmi/serrano/issues/24) 
 
-### DataField
+## Field Models/Collections
+
+### FieldCollection
 
 - Model: `FieldModel`
-- Collection: `FieldCollection`
 - URL: `/api/fields/`
 
 **Capabilities**
 
 - Search via `q=...` param on collection
 
-### DataContext
+## Context Models/Collections
 
-- Model: `NamedFilterModel`
-- Collection: `NamedFilterCollection`
-- Node Model: `FilterModel`
-    - Strictly corresponds to the query conditions for the query
+### ContextCollection
+
+- Model: `ContextModel`
 - URL: `/api/contexts/`
+
+### ContextNodeModel
+
+_Represents a node in the context tree. The tree itself is composed of these nodes._
