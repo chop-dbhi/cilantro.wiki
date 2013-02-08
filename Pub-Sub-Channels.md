@@ -2,7 +2,7 @@ Cilantro utilizes the publish/subscribe pattern to decouple application state an
 
 ## session.opening
 
-Published when the session is opening. Read more about [[sessions|Sessions]].
+Published when the session is opening. Read more about [[Sessions]].
 
 ## session.error
 
