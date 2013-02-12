@@ -10,6 +10,10 @@ The default API endpoint that will be used when `openSession` is called.
 
 The default set of credentials to use when `openSession` is called.
 
+### autoload
+
+If true a session denoted by `url` will be immediately opened.
+
 ## Methods
 
 Two methods exists on `cilantro` for getting/setting configuration options post-load.
@@ -24,7 +28,7 @@ cilantro.getOption('foo.bar.baz');
 
 ## setOption
 
-Supports dot-delimited syntax on the keys, but will not create intermediate objects/arrays:
+Supports dot-delimited syntax on the keys:
 
 ```javascript
 // This is valid..
@@ -46,8 +50,4 @@ cilantro.config = {
     }]
 };
 cilantro.setOption('foo.0.bar.baz', 1);
-
-// Not this..
-cilantro.config = {};
-cilantro.setOption('foo.bar.baz', 1);
 ```
