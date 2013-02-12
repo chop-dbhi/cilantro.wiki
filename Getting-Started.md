@@ -62,6 +62,8 @@ Nothing is better than being able to easily preview and interact with a UI compo
 
 Cilantro comes with a gallery page that is intended to preview views, regions and layouts in isolation. This helps the development process (reduces the time and steps needed to get to the state of testing the component) and provides a great way to see what Cilantro provides out-of-the-box.
 
+Open `gallery/index.html` to view and start using the gallery.
+
 ### View Boilerplate
 
 The boilerplate steps include:
@@ -69,6 +71,8 @@ The boilerplate steps include:
 - create a CoffeeScript file somewhere in the `coffee/cilantro/ui/` directory
     - use your judgement to where it should exist
 - add the import to the parent file, e.g. `views.coffee` that bubbles down the `ui.coffee` file
+- create a SCSS partial in the `scss/` directory, e.g. `scss/views/_something.scss`
+- add the `@import` statement to `scss/style.scss`
 - create a JavaScript file in `gallery/`, e.g. `gallery/views/path.js` that initializes a view (optionally with some data) and return it:
 
 ```javascript
@@ -81,3 +85,16 @@ define(['cilantro', 'cilantro/ui'], function(c) {
 ```
 - add a navigation entry to `gallery/index.html`
     - something like `<li><a data-module="./views/path.js">NameOfView</a></li>`
+
+### Workflow
+
+1. Run `make watch` to ensure the Sass and CoffeeScript watcher daemons are running
+2. Open up the gallery to be able to preview your UI component
+3. Create a branch off the main branch, e.g. `thin-client`
+4. Open up the CoffeeScript file where the view is defined and the SCSS partial
+5. Ensure the gallery JavaScript module is defined appropriately for the intent of the view (see above)
+6. Hack away! As you make changes and save the files, the watchers will automatically compile the files, simply refresh the gallery page to view changes
+7. For views with heavy logic that should have unit tests, look at examples in the `tests/` directory for defining tests
+8. Commit changes specific for a given view (or related views) on the branch
+9. Submit a pull request for other devs to review and check out your new creation in the gallery
+10. `GOTO 3`
