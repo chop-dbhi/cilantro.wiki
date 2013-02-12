@@ -1,80 +1,96 @@
-## Implementation Notes
+## Introduction
 
-- When using `_.template`, pass it a settings object to define a variable name for the data. This improves the speed greatly, otherwise Underscore will use with statements _for every attribute used in the template_.
+All Cilantro views extend Marionette views, but also have the following extensions:
 
-```javascript
-// Second argument is null since that is where the data itself would go
-// if this was a one-off template.
-var compiled = _.template('<h1><%= data.title %></h1>', null, {variable: 'data'});
-compiled({title: 'Hello World'});
-```
+- Pub/Sub - `Marionette.View` has `publish`, `subscribe`, and `unsubscribe` methods as well as supports the `subscribers` object
+    - The motivation for this is to ensure view handlers can be unsubscribed if the view is removed to prevent memory leaks. All handlers are kept track of by the respective view and unsubscribed prior to being [closed](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.view.md#view-close)
 
-## Concept-based Views
-
-### ConceptIndex
-
-_Left-hand side list of concept options for query purposes_
-
-- Models: `ConceptCollection`
+## Concept Views
 
 ### Concept
 
-_Contained with the `ConceptIndex` rendering details for a single concept_
+Base view class for rendering a `ConceptModel`.
 
-- Models: `ConceptModel`, `NamedFilter`
+**Options**
+
+- `model` - `ConceptModel`
+
+### ConceptIndexItem
+
+Extends `Concept` to be rendered as an list item in `ConceptIndex`.
+
+### ConceptIndex
+
+Renders a collection of concepts grouped by their parent category. Each group is further _sectioned_ by their sub-category if one exists.
+
+**Options**
+
+- `collection` -  `ConceptCollection`
 
 ### ConceptSearch
-_Visually sits within/above the `ConceptIndex`. Auto-complete, a standard _pop-over_ element appears with the results._
 
-- Base: `Search`?
-- Models: `ConceptCollection`
+Search autocomplete for concepts. 
 
-### ConceptSearchItem
+**Options**
 
-_Appears when filtered via the search input. Appears in the pop-over element mentioned above._
-
-- Base: `SearchItem`?
-- Models: `ConceptModel` via `ConceptCollection`
+- `collection` - `ConceptCollection` instance
+    - Utilizes the `collection.search` method to perform a server-side search
 
 ### ConceptWorkspace
 
-_Container for `ConceptForm` views_
+Container for `ConceptForm` views.
 
 ### ConceptForm
 
-_Contained in `ConceptWorkspace` and is the main interactive area for users to view data concept/field information and modify filters._
+Contained in `ConceptWorkspace` and is the main interactive area for users to view data concept/field information and modify filters.
 
-- Models: `ConceptModel`, `FieldModel` (contained in the concept), `FilterModel` (specific to the concept)
+**Options**
+
+- `model` - `ConceptModel`
+- `filterModel` - `FilterModel`
 
 ## Field-based Views
 
 ### FieldContainer? (rename)
 
-_Contained with the `ConceptForm` containing views for a single `FieldModel`_
+Contained with the `ConceptForm` containing views for a single `FieldModel`.
 
 ### FieldStats
 
-_Contained with the `FieldContainer` rendering read-only stats about the underlying data._
+Contained with the `FieldContainer` rendering read-only stats about the underlying data.
 
-- Models: `FieldModel`
+**Options**
+
+- `model` - `FieldModel`
 
 ### FieldControl
 
-_Contained within `FieldContainer` rendering the form inputs/interactive controls for editing a filter._
+Contained within `FieldContainer` rendering the form inputs/interactive controls for editing a filter.
 
-- Models: `FieldModel`
-- Subclasses: `FieldChart`
+**Options**
+
+- `model` - `FieldModel`
+
+### FieldChart
+
+Subclass of `FieldControl` to render an interactive chart.
+
+**Options**
+
+- `model` - `FieldModel`
 
 ## Filter-based views
 
 ### NamedFilter
 
-_Right-hand side rendering of a named filtered. This contains the _concept_ filters that can be removed/activated within the UI.
+List of concept-level filters. Items can be clicked which will activate the concept.
 
-- Models: `NamedFilterModel`
+- `model` - `NamedFilterModel`
 
 ### Filter
 
-_Filter view within `NamedFilter` corresponding to a concept-level filter._
+Filter view within `NamedFilter` corresponding to a concept-level filter.
 
-- Models: `FilterModel`
+**Options**
+
+- `model` - `FilterModel`
