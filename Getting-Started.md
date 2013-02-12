@@ -79,10 +79,14 @@ The boilerplate steps include:
 
 ```javascript
 define(['cilantro', 'cilantro/ui'], function(c) {
-    var view = new c.ui.views.SomeView({
-        ...
-    });
-    return view;
+    var view = new c.ui.views.SomeView;
+    return function(dom) {
+        c.data.fields.when(function() {
+            view.model = c.data.fields.get(1);
+            view.render();
+        });
+        dom.html(view.el);
+    }
 });
 ```
 - add a navigation entry to `gallery/index.html`
