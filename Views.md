@@ -1,3 +1,14 @@
+## Implementation Notes
+
+- When using `_.template`, pass it a settings object to define a variable name for the data. This improves the speed greatly, otherwise Underscore will use with statements _for every attribute used in the template_.
+
+```javascript
+// Second argument is null since that is where the data itself would go
+// if this was a one-off template.
+var compiled = _.template('<h1><%= data.title %></h1>', null, {variable: 'data'});
+compiled({title: 'Hello World'});
+```
+
 ## Concept-based Views
 
 ### ConceptIndex
