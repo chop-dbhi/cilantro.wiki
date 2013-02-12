@@ -26,6 +26,8 @@ git checkout -b feature1 thin-client
 
 **NOTE:** the output of `make optimize` is intended for releases only. If you run it, don't commit the files under `dist/`.
 
+Download or clone and setup the [Harvest Demo](https://github.com/cbmi/harvest-openmrs). Run the server, `python bin/manage.py runserver`. **NOTE:** This will not be required once [#73](https://github.com/cbmi/cilantro/issues/73) lands.
+
 ## Overview
 
 Cilantro is broken down into two primary components: **models** and **ui**. Models and collections act as the data containers and interact with the server via the Serrano REST API. Views, regions, and layouts provide the HTML representation and behavior of that data to the user.
