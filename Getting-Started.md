@@ -72,7 +72,7 @@ The boilerplate steps include:
 - create a JavaScript file in `gallery/`, e.g. `gallery/views/path.js` that initializes a view (optionally with some data) and return it:
 
 ```javascript
-define(['cilantro/ui'], function(c) {
+define(['cilantro', 'cilantro/ui'], function(c) {
     var view = new c.ui.views.SomeView({
         ...
     });
