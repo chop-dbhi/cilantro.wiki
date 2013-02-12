@@ -1,3 +1,33 @@
+## Dependencies
+
+- NodeJS
+    - OS X - `brew install node`
+- CoffeeScript
+    - Any OS - `npm install -g coffee-script`
+- Ruby
+    - OS X - already installed
+- RubyGems
+    - OS X - already installed
+- Sass
+    - Any OS - `gem install sass`
+- Bourbon
+    - Any OS - `gem install bourbon`
+
+## Setup
+
+- Clone and create a branch:
+
+```bash
+git clone git@github.com:cbmi/cilantro.git
+git checkout -b feature1 thin-client
+```
+
+- Run `make` to build the CoffeeScript files and combine third-party JavaScript files into the `build/` directory
+
+**NOTE:** the output of `make optimize` is intended for releases only. If you run it, don't commit the files under `dist/`.
+
+## Overview
+
 Cilantro is broken down into two primary components: **models** and **ui**. Models and collections act as the data containers and interact with the server via the Serrano REST API. Views, regions, and layouts provide the HTML representation and behavior of that data to the user.
 
 The high-level directory structure looks something like this:
@@ -32,7 +62,7 @@ Nothing is better than being able to easily preview and interact with a UI compo
 
 Cilantro comes with a gallery page that is intended to preview views, regions and layouts in isolation. This helps the development process (reduces the time and steps needed to get to the state of testing the component) and provides a great way to see what Cilantro provides out-of-the-box.
 
-### Defining a view
+### View Boilerplate
 
 The boilerplate steps include:
 
