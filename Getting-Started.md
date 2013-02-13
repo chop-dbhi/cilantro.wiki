@@ -26,7 +26,7 @@ git checkout -b feature1 thin-client
 
 **NOTE:** the output of `make optimize` is intended for releases only. If you run it, don't commit the files under `dist/`.
 
-Download or clone and setup the [Harvest Demo](https://github.com/cbmi/harvest-openmrs). Run the server, `python bin/manage.py runserver`. **NOTE:** This will not be required once [#73](https://github.com/cbmi/cilantro/issues/73) lands.
+Download or clone and setup the [Harvest Demo](https://github.com/cbmi/harvest-openmrs) (on the "demo" branch). Run the server, `python bin/manage.py runserver`. Define `openmrs/conf/local_settings.py` and add the setting `SERRANO_CORS_ENABLED = True`. **NOTE:** This will not be required once [#73](https://github.com/cbmi/cilantro/issues/73) lands. Also 
 
 ## Overview
 
