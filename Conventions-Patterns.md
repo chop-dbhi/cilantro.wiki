@@ -41,3 +41,33 @@ define [
 
     ...
 ```
+
+## Layouts
+
+When defining a layout subclass, a convention to make the layout more extensible is defining a `regionViews` object that maps the region name to the default view class:
+
+```coffeescript
+class SomeLayout extends c.Marionette.Layout
+    regions:
+        region1: '.region1'
+        region2: '.region2'
+        ...
+
+    # Map corresponding view class to region. This makes it
+    # easier to extend. This can also be a function that returns
+    # an object.
+    regionViews:
+        region1: SomeView1
+        region2: SomeView2
+        ...
+
+    # Iterate over each region view, instantiate a view with options
+    # (most likely derived from this layout), and show it in the region.
+    onRender: ->
+        for key, klass of c._.result @, 'regionViews'
+            # Pass any options into the view
+            view = new klass
+                ...
+
+            @[key].show view
+```
