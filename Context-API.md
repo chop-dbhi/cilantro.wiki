@@ -5,7 +5,6 @@ There are two distinct models for interacting with a `Context` instance (as defi
 ```coffeescript
 # Get the session context for this user
 cxt = c.data.contexts.getSession()
-cxt.get('session') # true
 json = cxt.get('json') # { ... } or null
 ```
 
