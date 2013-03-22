@@ -35,7 +35,7 @@ _Note, fetching by `concept` and `field` is not supported since a good use case 
 
 ### Creating Nodes
 
-Nodes are initialized like any other object by data passed into the constructor. The contents of the data determines the [type of node](#node-types) it is and affects the behavior.
+Nodes are initialized like any other object by data passed into the constructor. The contents of the data determines the [type of node](#node types) it is and affects the behavior.
 
 ```coffeescript
 node = new ContextNodeModel({ ... })
