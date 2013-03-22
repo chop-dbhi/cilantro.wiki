@@ -14,8 +14,8 @@ json = cxt.get('json') # { ... } or null
 The `json` data as a whole is initialized as a `ContextNodeModel` and stored as the `root` property. The recursive contents (including the branch children and beyond) are parsed _on demand_ for client-side components requesting of nodes corresponding to a given `concept` or `field`. This also reduces the overhead of parsing and initializing many objects for large tree structures.
 
 ```coffeescript
-cxt.root instanceof ContextNodeModel // true
-cxt.root.get('children') // [{ ... }, ...] uninitialized objects
+cxt.root instanceof ContextNodeModel # true
+cxt.root.get('children') # [{ ... }, ...] uninitialized objects
 ```
 
 ### Shared API
@@ -27,15 +27,15 @@ The below APIs apply to `ContextNodeModel`, but for convenience, the `ContextMod
 As mentioned above, nodes that have or more containing nodes are initialized as needed. Nodes can currently be fetched based the `concept` or `field` property. Descendants are recursed until one or more nodes _at the current level_ match the property.
 
 ```coffeescript
-cxt.fetch({concept: 4}) // [...]
-cxt.fetch({field: 10}) // [...]
+cxt.fetch({concept: 4}) # [...]
+cxt.fetch({field: 10}) # [...]
 ```
 
 _Note, fetching by `concept` and `field` is not supported since a good use case has yet to suffice this need._
 
 ### Creating Nodes
 
-Nodes are initialized like any other object by data passed into the constructor. The contents of the data determines the [type of node](#node types) it is and affects the behavior.
+Nodes are initialized like any other object by data passed into the constructor. The contents of the data determines the [[type of node|Context-API#node-types]] it is and affects the behavior.
 
 ```coffeescript
 node = new ContextNodeModel({ ... })
