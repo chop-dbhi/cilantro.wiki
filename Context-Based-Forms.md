@@ -36,3 +36,11 @@ form = new c.ui.ConceptForm
     model: model
     context: context
 ```
+
+## Persisting State
+
+As the controls are being interacted with within a form UI, the context node is updated, but not made available (by default) to it's parent node. This separation is necessary for freely use the context node as _local storage_ for state, but without worrying about partially defined conditions being synced with the server.
+
+Once the conditions are ready to be saved, the `form.save()` method can be called to make the local state of the context node _public_ to the parent node. Since a `ConceptForm` itself contains `FieldForm`s, calling `save` will implicitly _collect_ the publicly available data from each of the fields' contexts. However, unless there is a way to save each field form independently within the concept form, there would be no way to make the field-level contexts public. The `ConceptForm` can be initialized with a `managed` flag which when `true` will save each of the field context nodes when the concept form is saved.
+
+The `ConceptForm.save` method itself takes an option `{fields: true|false}` which will override the `managed` flag for that single call.
