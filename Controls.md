@@ -62,6 +62,24 @@ regionOptions: {}
 ```
 An object of attribute names and options to be used when initialize a region view instance.
 
+```coffeescript
+attrGetters:
+    id: 'getId'
+    operator: 'getOperator'
+    value: 'getValue'
+    nulls: 'getNulls'
+```
+An object attribute names and method names on `this` that are used to get the value from the corresponding element.
+
+```coffeescript
+attrSetters:
+    id: 'setId'
+    operator: 'setOperator'
+    value: 'setValue'
+    nulls: 'setNulls'
+```
+An object attribute names and method names on `this` that are used to set the value to the corresponding element.
+
 ## Static Values
 
 A static value is typically used when one of the attributes needs to remain constant or the user should not have/need the ability to edit the value. For example, the control operator could be kept static to limit the kind of operation to be applied for the query condition. This could be a text box and the operator may _always_ be a `iregex` for performing case-insensitive regular expressions.
