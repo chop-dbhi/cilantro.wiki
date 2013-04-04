@@ -86,6 +86,9 @@ An object attribute names and method names on `this` that are used to set the va
 # Get some field
 field = c.data.fields.at(0)
 
+# Get the context for the field (assuming it's defined)
+context = c.data.contexts.getSession().fetch(field: field.id)
+
 # Initialize with model and with any overrides/extensions of the
 # above options
 control = new c.ui.FieldControl
@@ -95,13 +98,13 @@ control = new c.ui.FieldControl
 # The control supports both the 'get' and 'set' methods for
 # convenience. A single attribute name can be passed or an object.
 # This enables setting the initial state of the control
-control.set(form.context.get())
+control.set(context.get())
 
 # The view that depends on this control, such as a FieldForm can bind
 # to the control's change event which enables updating the context
 # as the control is manipulated
-form.listenTo control, 'change', (control, attrs) ->
-    form.context.set(attrs)
+control.on 'change', (control, attrs) ->
+    context.set(attrs)
 ```
 
 ## Static Values
