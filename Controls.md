@@ -1,0 +1,67 @@
+Controls make up the primary interface components for defining and manipulating query conditions. They are composed of two main components for defining a condition, the _operator_ and _value_ inputs. Depending on the data, the operator may be implied or simplified to a checkbox for inclusion or exclusion of the values (e.g. IN vs. NOT IN).
+
+Input types are type-independent and focus on _how_ a user can define their value. These include:
+
+- `TextInput` - text box for typing in a value
+- `SelectInput` - select box for choosing from a list of pre-define values
+- `TypeaheadInput` - text box which support auto-completing values client or server-side
+
+Control types are type-aware and present inputs in a way appropriate for the type of data and the supported operators. These roughly map the _simple types_ that Harvest defines:
+
+- `StringControl`
+- `NumberControl`
+- `BooleanControl`
+
+## Interface
+
+The base `Control` class has support for the following options. Each object-based option will be _extended_ not replaced.
+
+### Options
+
+```coffeescript
+attrNames: ['id', 'operator', 'value', 'nulls']
+```
+An array of attribute names that may be used by the control. The default is `id`, `operator`, `value`, and `nulls`.
+
+```coffeescript
+dataAttrs:
+    id: 'data-id'
+    operator: 'data-operator'
+    value: 'data-value'
+    nulls: 'data-nulls'
+```
+An object of attribute names and their HTML attribute which holds a _static_ value. This is currently only used for getting/setting static values for the attribute when the target element is not a form element. Read more about static values below.
+
+```coffeescript
+dataSelectors:
+    id: '[data-id]'
+    operator: '[data-operator]'
+    value: '[data-value]'
+    nulls: '[data-nulls]'
+```
+An object of attribute names and their element selector for getting/setting the attribute value. If the selector resolves in a form element including `input,select,textarea`, the value will be extracted from the field's value, otherwise it will fallback to the `dataAttrs` means.
+
+```coffeescript
+regions:
+    operator: '.control-operator'
+    value: '.control-value'
+    nulls: '.control-nulls'
+```
+`Control` is a subclass of `Marionette.Layout` and thus supports _regions_. This is an object of attribute names and the selector within the class' template where the input will be rendered.
+
+```coffeescript
+regionViews:
+    operator: c.ui.OperatorInput
+    value: c.ui.TextInput
+    nulls: c.ui.BooleanInput
+```
+An object of attribute names and the control input class that will be rendered in the corresponding region.
+
+```coffeescript
+regionOptions: {}
+```
+An object of attribute names and options to be used when initialize a region view instance.
+
+## Static Values
+
+A static value is typically used when one of the attributes needs to remain constant or the user should not have/need the ability to edit the value. For example, the control operator could be kept static to limit the kind of operation to be applied for the query condition. This could be a text box and the operator may _always_ be a `iregex` for performing case-insensitive regular expressions.
