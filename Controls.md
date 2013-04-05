@@ -105,6 +105,11 @@ control.set(context.get())
 # as the control is manipulated
 control.on 'change', (control, attrs) ->
     context.set(attrs)
+
+# To set up a bi-directional sync, the control can _listenTo_ the
+# context
+control.listenTo context, 'change', (model) ->
+    control.set(context.changedAttributes())
 ```
 
 ## Static Values
