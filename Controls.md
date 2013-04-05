@@ -80,6 +80,8 @@ attrSetters:
 ```
 An object attribute names and method names on `this` that are used to set the value to the corresponding element.
 
+The above getters/setters are pre-defined on the `Control` class, but are _no-ops_.
+
 ## Usage
 
 ```coffeescript
