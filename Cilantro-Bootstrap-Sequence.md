@@ -5,27 +5,31 @@ This page will describe the sequence of events in the code that bootstrap the ci
 ## gallery/index.html
 Everything begins in `gallery/index.html`. This sets up the Cilantro configuration object on the main window object. The idea here is that we configure some basic Cilantro settings on the window and when the Cilantro library loads it will find and use them. A basic configuration looks like this
 
-
-    var cilantro = {
-        url: '/mock/root.json',
-        autoload: true,
-        concepts: {
-            forms: {
-                31: {
-                    module: 'ext/vocab/scripts/javascript/src/vocabulary'
-                }
+```javascript
+var cilantro = {
+    url: '/mock/root.json',
+    autoload: true,
+    concepts: {
+        forms: {
+            31: {
+                module: 'ext/vocab/scripts/javascript/src/vocabulary'
             }
         }
-    };
+    }
+};
+```
 
 The gallery app is a little strange here in that it uses static JavaScript files containing mock data for the url parameter. A real application would most likely point to a server api endpoint. _Importantly, the process of initiating a session to the server will retrieve the configuration at this endpoint and make it available to the client_. Read on for details on this process.
 
 The bottom of the `gallery/index.html` instructs require.js to load `gallery/main.js`.
 
 ## gallery/main.js
+
 This file contains a lot of code specific to the gallery app, but the important part appears towards the bottom where we see 
 
-    require(['cilantro'], function(c) {
+```javascript
+require(['cilantro'], function(c) {
+```
 
 This part will start the chain of events that will load the Cilantro library and establish a session with your server.
 
@@ -33,22 +37,24 @@ This part will start the chain of events that will load the Cilantro library and
 
 The require statement in main.js will cause the main body of this file to execute. It is small but does quite a bit so I will provide a summarized version of it here.
 
-    define [
-        './cilantro/core'
-        './cilantro/models'
-    ], (c, models) ->
+```coffeescript
+define [
+    './cilantro/core'
+    './cilantro/models'
+], (c, models) ->
 
-       c.models = models
+   c.models = models
 
-       c.data =
-           concepts: new models.ConceptCollection
-           fields: new models.FieldCollection
-           contexts: new models.ContextCollection
-           views: new models.ViewCollection
-        
-       if c.getOption('autoload') then c.openSession()
+   c.data =
+       concepts: new models.ConceptCollection
+       fields: new models.FieldCollection
+       contexts: new models.ContextCollection
+       views: new models.ViewCollection
+    
+   if c.getOption('autoload') then c.openSession()
 
-       return (@cilantro = c)  
+   return (@cilantro = c)
+```
 
 It includes two more files, including the models file. This will fetch all the client-side models that Cilantro uses, including the ContextModel, which will be the focus of the rest of this article. All the models are placed on the main Cilantro convenience object, "c" for later reference. It then instantiates a series of backbone model collections. We will follow the path executed by the line `new models.ContextCollection`.
 
@@ -63,11 +69,9 @@ The constructor for the collection subscribes to the SESSION_OPENED event, and i
 We return from instantiated the model collections and then check to see if `autoload` was set on the cilantro configuration object. Most of the time it will be, and `c.openSession()` is executed.
 
 ## cilantro/core.coffee
+
 The openSession function called above is declared in core.coffee. It is made available on the convenience 'c' object because cilantro.coffee requires core.coffee at the top. The openSession function refers to the url attribute set in the cilantro configuration object and issues the call `session.openSession` call that initiates contact with the server, which will return the main server configuration object (described above, among other things, containing the endpoint for the context objects on the server). 
 
 ## cilantro/session.coffee
+
 The openSession function in this file actually performs the ajax call to the server. Importantly, in addition, as contact with the server is attempted and received, it publishes the relevant SESSION_ events. When it publishes SESSION_OPENED, the ContextCollection object described above will initiate its fetch to the context api endpoint (which is now known, because the main server config has been returned to the client) and retrieve any existing Context objects on the server. Once this process has completed, most of the Cilantro library has bootstrapped and other modules (such as forms) will be able to use the Context objects to populate and display existing queries to the user.
-
-           
-
-
