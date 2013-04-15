@@ -5,7 +5,7 @@ There are two basic types of forms:
 - `FieldForm`
 - `ConceptForm` - handles context node data for a given `Concept` instance.
 
-The `FieldForm` is only aware of the `Field` instance it represents. For example, given three fields `ingredient_name`, `quantity`, and `unit` (which makes up a concept named `Ingredient`). There a `FieldForm` and `ContextNodeModel` instance associated with each one of the fields. The form's job is to manage the state of the `ContextNodeModel` as a whole (see also [[Field Controls]]).
+The `FieldForm` is only aware of the `Field` instance it represents. For example, given three fields `ingredient_name`, `quantity`, and `unit` (which makes up a concept named `Ingredient`). There a `FieldForm` and `ContextNodeModel` instance associated with each one of the fields. The form's job is to manage the state of the `ContextNodeModel` as a whole (see also [[Controls]]).
 
 ```coffeescript
 # field model instance for 'ingredient_name'
