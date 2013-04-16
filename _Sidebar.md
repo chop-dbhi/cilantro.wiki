@@ -13,6 +13,6 @@
 
 **References**
 - [[Getting Started]]
-- [[Configuration]]
+- [[Install & Setup]]
 - [[Conventions Patterns]]
 - [[Cilantro Bootstrap Sequence]]
