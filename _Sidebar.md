@@ -12,6 +12,7 @@
 - [[Template CSS]]
 
 **References**
-- [[Conventions Patterns]]
 - [[Getting Started]]
+- [[Configuration]]
+- [[Conventions Patterns]]
 - [[Cilantro Bootstrap Sequence]]
