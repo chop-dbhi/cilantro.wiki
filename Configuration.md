@@ -18,6 +18,14 @@ If true a session denoted by `url` will be immediately opened.
 
 If true all links on the page will be caught and attempted to be navigated to for Cilantro. [[Read more about routes|Routes]]
 
+### routes
+
+An array of the default routes that are registered on load. [[Read more about routes|Routes]]
+
+### ui.main
+
+A selector that represents the target element views will be rendered in.
+
 ## Methods
 
 Two methods exists on `cilantro` for getting/setting configuration options post-load.
