@@ -14,6 +14,10 @@ The default set of credentials to use when `openSession` is called.
 
 If true a session denoted by `url` will be immediately opened.
 
+### autoroute
+
+If true all links on the page will be caught and attempted to be navigated to for Cilantro. [[Read more about routes|Routes]]
+
 ## Methods
 
 Two methods exists on `cilantro` for getting/setting configuration options post-load.
