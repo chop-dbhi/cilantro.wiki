@@ -79,7 +79,7 @@ c.router.register([{
 
 The `el` option defined on each of the routes above define where the view will be rendered. If left undefined the view would be rendered in `#main` itself. The behavior of these two routes would simply show/hide the contents of the two views when toggling between `/query/` and `/results/`.
 
-## Options
+## Route Options
 
 ### id
 
@@ -118,3 +118,17 @@ router1.register([{
     view: views.results
 }];
 ```
+
+## Auto-Routing
+
+Cilantro is designed to be a drop-in set of views for graphically interacting with a Serrano-compatible API. It does not assume it is the _only_ component on the page, nor does it assume the site as a whole is a _single-page_ app with a single entry point.
+
+The biggest difficulty is differentiating between _in-app_ links/routes and links that go to another page on the site. The most common example of this is a navigation bar. Some of the links may be used by Cilantro's router to show a new set of views, but other links such as the home page, account management page, logout, etc. navigate away to a separate webpage on the site.
+
+Fortunately Cilantro comes with simple solution for handling this and is turned on by default with the `autoroute` option. The processing works as follows:
+
+- `click` events that bubble up to the document from `a` elements will be caught
+- the `a.href` will attempt to be navigated to using `Backbone.history.navigate`
+- only if the return value is `true`, the normal behavior of the click will be prevented
+
+This ensures all non-Cilantro links process as normal. Also, handling these links at the document level prevents _prematurely_ processing the event in case a different parent of the `a` intended to catch the event.
