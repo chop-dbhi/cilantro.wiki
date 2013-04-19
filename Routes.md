@@ -1,4 +1,4 @@
-Cilantro comes with a router class which support a view different use cases. Routes are registered using a set of configuration options (below) that automatically setup a route handler to show all registered views that match and hide all views that do not.
+Cilantro comes with a router class which support a few different use cases. Routes are registered using a set of configuration options (below) that automatically setup a route handler to show all registered views that match and hide all views that do not.
 
 It's primary use case is for easily registering page-level views:
 
