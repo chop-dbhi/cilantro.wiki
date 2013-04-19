@@ -21,7 +21,7 @@ define(['cilantro.ui'], function(c) {
 });
 ```
 
-When the app navigates to `/query/` for instance, the `pages.query` view will be rendered and displayed on the page. Where on the page it is rendered is determined by two options.
+When the app navigates to `/query/` for instance, the `views.query` view will be rendered and displayed on the page. Where on the page it is rendered is determined by two options.
 
 - The router itself has an `el` option that defines the scope of where views will be rendered
 - The route options can supply an `el` option for further limiting the scope within the router's `el`
