@@ -91,6 +91,7 @@ frame.size; // 4
 
 Data supplied as arrays of values, arrays of `Datum` instances, or arrays of objects keyed by the index `name` property. For instance, this example is equivalent to the above `frame` instance:
 
+```javascript
 var frame2 = new Frame([
     {firstName: 'John', lastName: 'Smith', age: 54},
     {firstName: 'Jane', lastName: 'Lee', age: 42},
@@ -108,6 +109,7 @@ var frame2 = new Frame([
         label: 'Age'
     }]
 });
+```
 
 ## Indexes & Dimensionality
 
