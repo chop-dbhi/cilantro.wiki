@@ -13,14 +13,11 @@ _Note, at any time the number of indexes does not match dimension M or N, that i
 A single instance/point of data. The contents can be arbitrarily complex, but will be assumed to be self-contained and structure-less.
 
 ```javascript
-var datum = new Datum(54, {
-    index: {
-        name: 'age',
-        label: 'Age'
-    }
-});
+var datum = new Datum(54, [
+    {name: 'age', label: 'Age'}
+]);
 
-datum.size == datum.width == 1; // true
+datum.size() == datum.width() == 1; // true
 ```
 
 ## Series
@@ -29,33 +26,23 @@ datum.size == datum.width == 1; // true
 
 ```javascript
 // 1 x 3 'column'
-var series1 = new Series([54, 42, 10], {
-    index: {
-        name: 'age',
-        label: 'Age'
-    }
-});
+var series1 = new Series([54, 42, 10], [
+    {name: 'age', label: 'Age'}
+]);
 
-series1.width; // 1
-series1.size; // 3
+series1.width(); // 1
+series1.size(); // 3
 series1.isColumn(); // true
 
 // 3 x 1 'row'
-var series2 = new Series(['John', 'Smith', 54], {
-     indexes: [{
-        name: 'firstName',
-        label: 'First Name'
-    }, {
-        name: 'lastName',
-        label: 'Last Name'
-    }, {
-        name: 'age',
-        label: 'Age'
-    }]
-});
+var series2 = new Series(['John', 'Smith', 54], [
+    {name: 'firstName', label: 'First Name'},
+    {name: 'lastName', label: 'Last Name'},
+    {name: 'age', label: 'Age'}
+]);
 
-series2.width; // 3
-series2.size; // 1
+series2.width(); // 3
+series2.size(); // 1
 series2.isRow(); // true
 ```
 
@@ -66,25 +53,18 @@ series2.isRow(); // true
 ```javascript
 // 3 x 4
 var frame = new Frame([
-    ['John', 'Smith', 54]
-    ['Jane', 'Lee', 42]
-    ['Sue', 'Anne', 10]
+    ['John', 'Smith', 54],
+    ['Jane', 'Lee', 42],
+    ['Sue', 'Anne', 10],
     ['Billy', 'Anne', 7]
-], {
-    indexes: [{
-        name: 'firstName',
-        label: 'First Name'
-    }, {
-        name: 'lastName',
-        label: 'Last Name'
-    }, {
-        name: 'age',
-        label: 'Age'
-    }]
-});
+], [
+    {name: 'firstName', label: 'First Name'},
+    {name: 'lastName', label: 'Last Name'},
+    {name: 'age', label: 'Age'}
+]);
 
-frame.width; // 3
-frame.size; // 4
+frame.width(); // 3
+frame.size(); // 4
 ```
 
 ## Data Format
@@ -97,18 +77,11 @@ var frame2 = new Frame([
     {firstName: 'Jane', lastName: 'Lee', age: 42},
     {firstName: 'Sue', lastName: 'Anne', age: 10},
     {firstName: 'Billy', lastName: 'Anne', age: 7}
-], {
-    indexes: [{
-        name: 'firstName',
-        label: 'First Name'
-    }, {
-        name: 'lastName',
-        label: 'Last Name'
-    }, {
-        name: 'age',
-        label: 'Age'
-    }]
-});
+], [
+    {name: 'firstName', label: 'First Name'},
+    {name: 'lastName', label: 'Last Name'},
+    {name: 'age', label: 'Age'}
+]);
 ```
 
 ## Indexes & Dimensionality
