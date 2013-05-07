@@ -11,5 +11,5 @@ model = new c.models.Model
             href: 'http://example.com/?page=2'
 
 model.url() # 'http://example.com/'
-model.urls.next # 'http://example.com/?page=2'
+model.links.next # 'http://example.com/?page=2'
 ```
