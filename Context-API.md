@@ -23,14 +23,17 @@ The below APIs apply to `ContextNodeModel`, but for convenience, the `ContextMod
 
 ### Fetching Nodes
 
-As mentioned above, nodes that have or more containing nodes are initialized as needed. Nodes can currently be fetched based the `concept` or `field` property. Descendants are recursed until one or more nodes _at the current level_ match the property.
+As mentioned above, nodes that have or more containing nodes are initialized as needed. Nodes can be fetched by any set of key/value pairs (referred to as the _lookup object_), but the most common are `field` and `concept`. Descendants are recursed until the node matches all criteria in the lookup.
 
 ```coffeescript
-cxt.fetch({concept: 4}) # [...]
-cxt.fetch({field: 10}) # [...]
+cxt.fetch({concept: 4})
+cxt.fetch({field: 10})
+cxt.fetch({concept: 4, field: 10})
 ```
 
-_Note, fetching by `concept` and `field` is not supported since a good use case has yet to suffice this need._
+#### Local Branch Nodes
+
+For UIs that allow uses to specify multiple conditions for the same field or concept, the `fetch` method can be useful when differentiating between operators or values.
 
 ### Creating Nodes
 
@@ -39,6 +42,16 @@ Nodes are initialized like any other object by data passed into the constructor.
 ```coffeescript
 node = new ContextNodeModel({ ... })
 ```
+
+#### Fetch or Create
+
+A common use case is fetching a node given some lookup object and creating a new node if no match is found. The `fetch` method described above takes an option `create`, that if when `true` will return a new node with the lookup object as it's default set of attributes for the node.
+
+```coffeescript
+node = cxt.fetch({concept: 2, field: 15}, {create: true})
+```
+
+Since it is so common, the `create` option defaults to `true`. To prevent this behavior, `create` can be explicitly set to `false`.
 
 ### Add/Remove
 
