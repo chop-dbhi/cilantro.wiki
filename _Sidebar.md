@@ -17,3 +17,8 @@
 - [[Install & Setup]]
 - [[Conventions Patterns]]
 - [[Cilantro Bootstrap Sequence]]
+
+**Developers**
+
+- [[Changelog]]
+- [[Contributing]]
