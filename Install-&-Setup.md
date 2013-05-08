@@ -1,5 +1,7 @@
 ## Configuration
 
+### JavaScript
+
 Define the RequireJS configuration options:
 
 ```javascript
@@ -17,7 +19,7 @@ var cilantro = {
 };
 ```
 
-Define a `main.js` (under the `baseUrl`) to setup the Cilantro routes. This makes Cilantro aware of which URLs is has control over and what to show on each one:
+Define a `main.js` to setup the Cilantro routes. This makes Cilantro aware of which URLs is has control over and what to show on each one:
 
 ```javascript
 require(['cilantro.ui'], function(c) {
@@ -46,15 +48,34 @@ require(['cilantro.ui'], function(c) {
 });
 ```
 
-Include require.js and use the [`data-main` attribute](http://requirejs.org/docs/api.html#jsfiles) to load the main.js above. _Note: this sets the `baseUrl` and is technically redundant to the setting we defined above. However if the `data-main` is not used, the above setting is necessary, so there is no harm done here._:
+### HTML
+
+Define a simple HTML file:
 
 ```html
-<script data-main="/path/to/scripts/main.js" src="/path/to/require.js"></script>
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="width=device-width">
+
+        <title>Hello Cilantro!</title>
+    </head>
+    <body>
+        <div id="main></div>
+    </body>
+</html>
+
+Add the require.js script tag right before the closing `</body>` tag. Set the [`data-main` attribute](http://requirejs.org/docs/api.html#jsfiles) to load the main.js (omitting the .js) relative to the `baseUrl` setting above:
+
+```html
+<script data-main="main" src="/path/to/require.js"></script>
 ```
 
 ### Optional
 
-Although not technically required, it is highly recommended you include the default Cilantro stylesheet:
+Although not technically required, it is highly recommended you include the default Cilantro stylesheet. Put this right before the closing `</head>` tag:
 
 ```html
 <link rel=stylesheet href="/path/to/cilantro.css">
