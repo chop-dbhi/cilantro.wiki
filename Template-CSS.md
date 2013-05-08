@@ -1,3 +1,10 @@
+## SCSS Mixins
+
+Cilantro uses [Bourbon](http://bourbon.io/docs/) for providing a set of mixins that enable using a uniform syntax for vendor-prefixed CSS rules. Cilantro provides a few as well for common styles:
+
+- `backdrop` - slight raised look
+- `nobackdrop` - removes the backdrop
+
 ## View Types
 
 ### _Empty_ Views
