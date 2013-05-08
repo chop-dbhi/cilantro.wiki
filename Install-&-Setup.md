@@ -66,6 +66,7 @@ Define a simple HTML file:
         <div id="main></div>
     </body>
 </html>
+```
 
 Add the require.js script tag right before the closing `</body>` tag. Set the [`data-main` attribute](http://requirejs.org/docs/api.html#jsfiles) to load the main.js (omitting the .js) relative to the `baseUrl` setting above:
 
