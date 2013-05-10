@@ -8,7 +8,7 @@ cxt = c.data.contexts.getSession()
 json = cxt.get('json') # { ... } or null
 ```
 
-### Initializion
+### Initialization
 
 The `json` data as a whole is initialized as a `ContextNodeModel` and stored as the `root` property. The recursive contents (including the branch children and beyond) are parsed _on demand_ for client-side components requesting of nodes corresponding to a given `concept` or `field`. This also reduces the overhead of parsing and initializing many objects for large tree structures.
 
