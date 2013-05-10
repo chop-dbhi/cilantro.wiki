@@ -2,7 +2,7 @@ Cilantro provides user interfaces components for interacting with data. This req
 
 To generalize the terms a bit more focusing on dimensionality, there are three core structures: `Datum`, `Series`, and `Frame`. Each is composed of the previous with the `Datum` composed of some arbitrary value.
 
-To assign labels to the data as well as understand it's dimension, _indexes_ are used. A `Datum` will have a single `Index` associated with it, while a `Series` has multiple. The dimension of the index array must match the _width_ (M) or _size_ (N) of the data. In the case of a `Series`, M or N is fixed at 1, thus the dimension is either _1 x N_ or _N x 1_. If the index array contains only one index, the series dimension is _1 x N_ (a column). If the index array contains an equal number of indexes to the size of the series, the series dimension is _N x 1_ (a row).
+To assign labels to the data as well as understand its dimension, _indexes_ are used. A `Datum` will have a single `Index` associated with it, while a `Series` has multiple. The dimension of the index array must match the _width_ (M) or _size_ (N) of the data. In the case of a `Series`, M or N is fixed at 1, thus the dimension is either _1 x N_ or _N x 1_. If the index array contains only one index, the series dimension is _1 x N_ (a column). If the index array contains an equal number of indexes to the size of the series, the series dimension is _N x 1_ (a row).
 
 The same logic works with a `Frame`, either the index array must be of size M or of size N.
 
