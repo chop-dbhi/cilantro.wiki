@@ -1,6 +1,6 @@
 See example nodes here: https://github.com/cbmi/avocado/wiki/Context-Validation#examples
 
-There are two distinct models for interacting with a `Context` instance (as define in Avocado). The `ContextModel` contains all the descriptive data such as `name`, `user`, `description`, the `session` flag, etc. The actual context data tree (containing conditions and branches) is located in the `json` attribute:
+There are two distinct models for interacting with a `Context` instance (as defined in Avocado). The `ContextModel` contains all the descriptive data such as `name`, `user`, `description`, the `session` flag, etc. The actual context data tree (containing conditions and branches) is located in the `json` attribute:
 
 ```coffeescript
 # Get the session context for this user
@@ -10,57 +10,68 @@ json = cxt.get('json') # { ... } or null
 
 ### Initialization
 
-The `json` data as a whole is initialized as a `ContextNodeModel` and stored as the `root` property. The recursive contents (including the branch children and beyond) are parsed _on demand_ for client-side components requesting of nodes corresponding to a given `concept` or `field`. This also reduces the overhead of parsing and initializing many objects for large tree structures.
+The `json` data as a whole is initialized as a branch node (see [[Node Types|Context-API#node-types]] below) and stored as the `root` property. Each node in the tree is converted into it's respective type. The branch nodes are special since they contain other node attributes contained in the `children` array.
+
+When a branch node is constructed, a corresponding `children` collection is created to contain the child nodes. Having a Backbone collection enables _listening to_ and manipulating the collection rather than manually managing it (with an array).
 
 ```coffeescript
-cxt.root instanceof ContextNodeModel # true
-cxt.root.get('children') # [{ ... }, ...] uninitialized objects
+root instanceof ContextNodeModel # true, base type
+root instanceof BranchNodeModel # true
+root.children instanceof ContextNodeCollection # true
 ```
-
-### Shared API
-
-The below APIs apply to `ContextNodeModel`, but for convenience, the `ContextModel` also contains these methods which _proxy_ the call to the `root` node.
 
 ### Fetching Nodes
 
-As mentioned above, nodes that have or more containing nodes are initialized as needed. Nodes can be fetched by any set of key/value pairs (referred to as the _lookup object_), but the most common are `field` and `concept`. Descendants are recursed until the node matches all criteria in the lookup.
+One of the difficulties when working with a tree structure is accessing arbitrary nodes at various depths. Each node class comes with a `fetch` method which takes `query` attributes that are used to match the node the interest. Although any set of attributes can be used, the most common is using `concept` and/or `field`. Generally the node corresponding to a concept is found first, then the node for a given field (associated with the concept) is fetched _within_ the concept node.
 
 ```coffeescript
-cxt.fetch({concept: 4})
-cxt.fetch({field: 10})
-cxt.fetch({concept: 4, field: 10})
-```
-
-#### Local Branch Nodes
-
-For UIs that allow uses to specify multiple conditions for the same field or concept, the `fetch` method can be useful when differentiating between operators or values.
-
-### Creating Nodes
-
-Nodes are initialized like any other object by data passed into the constructor. The contents of the data determines the [[type of node|Context-API#node-types]] it is and affects the behavior.
-
-```coffeescript
-node = new ContextNodeModel({ ... })
+cnode = root.fetch({concept: 4})
+fnode = cnode.fetch({field: 10})
 ```
 
 #### Fetch or Create
 
-A common use case is fetching a node given some lookup object and creating a new node if no match is found. The `fetch` method described above takes an option `create`, that if when `true` will return a new node with the lookup object as it's default set of attributes for the node.
+A common use case is fetching a node given some lookup object and creating a new node if no match is found. The `fetch` method described above takes an option `create` that specifies a node type. If a match is not found, a new node is created of the specified type with the `query` attributes as the initial attributes for the node.
 
 ```coffeescript
-node = cxt.fetch({concept: 2, field: 15}, {create: true})
+node = root.fetch({concept: 2, field: 15}, {create: 'condition'})
 ```
 
-Since it is so common, the `create` option defaults to `true`. To prevent this behavior, `create` can be explicitly set to `false`.
+### Branches
 
-### Add/Remove
-
-Other nodes can be added and removed from branch nodes. Attempting to use these methods on non-branch nodes will cause an error.
+A branch node is a container for other nodes and defines the logical relationship between those nodes. As stated above, branch nodes come with a `children` collection that contains the initialized nodes contained within the branch. Nodes can be added or removed from the collection using the standard `add` and `remove` methods on the collection.
 
 ```coffeescript
-cxt.add(node)
-cxt.remove(node)
+root.children.add(node)
+root.children.remove(node)
 ```
+
+### Public vs. Internal Attributes
+
+Due to the volatileness of context nodes, each node comes with a corresponding `public` node that contains valid and synced data. The reason for this differentiation is to prevent un-saved/confirmed changes from sharing the space with the valid and synced data.
+
+```coffeescript
+root.public # the public node of the context root node
+root.public.children # the public children collection (since it's a branch)
+```
+
+The `public` node data is set on construction, when `save` is called on the private node (and is valid), and when the response is returned from the server upon a successful sync. The last point is important to update any server annotations that were may to the nodes.
+
+#### Who Uses What
+
+As a general rule, if a view only needs read-access, the public node should be used. The only state change that can occur on the public node is whether it is enabled. Calling `public.enable()` and `public.disable()` will toggle the internal state and sync with the server.
+
+Here are the list of views that use the internal vs. public nodes:
+
+**Internal**
+
+- `ConceptForm` - gets or creates a branch node for the concept, calls `save` (add/update) or `clear` (remove) and then publishes a sync
+- `FieldForm` - gets or creates a condition node within the concept, if not associated with a concept, the logic is the same as the `ConceptForm`
+- `Control` - listens to and writes to a condition node
+
+**Public**
+
+- `ContextTree` - context tree rendered as a list with natural language describing the conditions
 
 ### Node Types
 
