@@ -48,7 +48,7 @@ root.children.remove(node)
 
 ### Public vs. Internal Attributes
 
-Due to the volatileness of context nodes, each node comes with a corresponding `public` node that contains valid and synced data. The reason for this differentiation is to prevent un-saved/confirmed changes from sharing the space with the valid and synced data.
+Each node provides a _dual_ interface for holding internal state for the controls that manipulate them, but must provide a _public_ output when requested to be synced with the server.
 
 ```coffeescript
 root.public # the public node of the context root node
