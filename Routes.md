@@ -97,6 +97,27 @@ The [URL _route_](http://backbonejs.org/#Router-routes) fragment that will trigg
 
 Optional DOM selector that is contained within the router's `el`.
 
+### Events
+
+The views associated with a route are loaded and unloaded automatically when they match their respective route URL. There are corresponding `router:load` and `router:unload` events that are triggered on the view itself when the respective events occur. Both take the `router` instance and the current `route` that triggered the load/unload cycle.
+
+```javascript
+var MyView = Backbone.View.extends({
+    initialize: function() {
+        this.on('router:load', this.load);
+        this.on('router:unload', this.unload);
+    },
+
+    load: function(router, route) {
+        // something like.. resolving deferreds
+    },
+
+    unload: function(router, route) {
+        // something like.. queue/pend deferreds
+    }
+});
+```
+
 ## Multiple Routers
 
 For very dynamic pages where a lot of views are loaded for a given route, it may be desirable to break up the routes per region of the page. A router can be defined that targets a specific region of the page (such as `#region1` from the example above) so all routes registered to that router are inherently scoped to that element.
