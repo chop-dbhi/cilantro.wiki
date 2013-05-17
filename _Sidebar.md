@@ -15,7 +15,7 @@
 **References**
 - [[Getting Started]]
 - [[Install & Setup]]
-- [[Conventions Patterns]]
+- [[Patterns]]
 - [[Cilantro Bootstrap Sequence]]
 
 **Developers**
