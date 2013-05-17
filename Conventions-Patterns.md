@@ -61,13 +61,21 @@ class SomeLayout extends c.Marionette.Layout
         region2: SomeView2
         ...
 
+    # Define an options object or function that returns an object
+    # to pass into the region on initialization.
+    regionViewOptions:
+        region1: ->
+        region2: ->
+        ...
+
     # Iterate over each region view, instantiate a view with options
     # (most likely derived from this layout), and show it in the region.
     onRender: ->
-        for key, klass of c._.result @, 'regionViews'
-            # Pass any options into the view
-            view = new klass
-                ...
+        regionViews = c._.result(@, 'regionViews')
+        regionViewOptions = c._.result(@, 'regionViewOptions')
 
+        for key, klass of regionViews
+            options = c._.result(regionViewOptions, key)
+            view = new klass(options)
             @[key].show view
 ```
