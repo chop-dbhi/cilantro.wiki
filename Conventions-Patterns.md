@@ -79,3 +79,44 @@ class SomeLayout extends c.Marionette.Layout
             view = new klass(options)
             @[key].show view
 ```
+
+## "Loading" Views
+
+All of Cilantro's user interface components are load asynchronously primarily because everything is data driven by the Serrano-compatible endpoint.
+
+Unfortunately this can have ramifications on the user experience since there is a split second (hopefully no longer) that there is nothing on the page as the components are loading. In certain cases views can be rendered immediately and populated once the data is fetched.
+
+To alleviate this, a [Marionette Region](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.region.md#basic-use) can be used to show a _loading_ view until the data is ready to show the primary view. Cilantro makes heavy use of [Layouts](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.layout.md#basic-usage) for defining and manipulating regions, so integrating this behavior is painless.
+
+Here is a snippet from the `QueryWorkflow` layout making use of this pattern:
+
+```coffeescript
+class QueryWorkflow extends c.Marionette.Layout
+    className: 'query-workflow'
+
+    template: templates.query
+
+    regions:
+        concepts: '.concepts-region'
+        workspace: '.workspace-region'
+        context: '.context-region'
+
+    onRender: ->
+        # Render primary view immediately since it does not depend on
+        # any data.
+        @workspace.show new concept.ConceptWorkspace
+
+        # Show loading views for data-dependent views initially
+        @concepts.show new base.LoadView
+        @context.show new base.LoadView
+
+        # When the data is ready, show the target views
+        c.data.concepts.ready =>
+            @concepts.show new concept.ConceptPanel
+                collection: c.data.concepts.queryable
+
+        c.data.contexts.ready =>
+            @context.show new context.Context
+                model: c.data.contexts.getSession()
+
+```
