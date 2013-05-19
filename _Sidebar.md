@@ -13,13 +13,13 @@
 - [[Template CSS]]
 
 **References**
-- [[Getting Started]]
 - [[Install & Setup]]
 - [[Patterns]]
 - [[Cilantro Bootstrap Sequence]]
 
 **Developers**
 
+- [[Local Setup]]
 - [[Changelog]]
 - [[Contributing]]
 - [[Base Models]]
