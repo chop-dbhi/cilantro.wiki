@@ -10,12 +10,14 @@ define(['cilantro.ui'], function(c) {
     };
 
     c.router.register([{
-        id: 1,
+        id: 'query',
         route: 'query/',
+        navigable: true,
         view: views.query
     }, {
-        id: 2,
+        id: 'results',
         route: 'results/',
+        navigable: true,
         view: views.results
     }]);
 });
@@ -65,14 +67,16 @@ var views = {
 };
 
 c.router.register([{
-    id: 1,
+    id: 'query',
     el: '#region1',
     route: 'query/',
+    navigable: true,
     view: views.query
 }, {
-    id: 2,
+    id: 'results',
     el: '#region1',
     route: 'results/',
+    navigable: true,
     view: views.results
 }];
 ```
@@ -92,6 +96,18 @@ A `Backbone.View` instance that will be rendered when the route is navigated to.
 ### route
 
 The [URL _route_](http://backbonejs.org/#Router-routes) fragment that will trigger the view to be loaded or conversely unloaded.
+
+### navigable
+
+Flags a route as _directly_ navigable. If `true`, the `id` can be passed to `c.router.navigate` and the fragment that is navigated to will be `route`:
+
+```javascript
+// The route with id 'query' is navigable and the fragment that
+// will actually be routed to is 'query/'.
+c.router.navigate('query', {trigger: true});
+```
+
+Certain Cilantro views require specific routes to be navigable. For example the `ContextActions` has a button that can be clicked to view the results. However, the button needs to know which route to navigate to for showing the results. It depends on a route being defined with an `id: 'results'` to navigate.
 
 ### el
 
@@ -130,12 +146,14 @@ var router1 = new c.Router({
 });
 
 router1.register([{
-    id: 1,
+    id: 'query',
     route: 'query/',
+    navigable: true,
     view: views.query
 }, {
-    id: 2,
+    id: 'results',
     route: 'results/',
+    navigable: true,
     view: views.results
 }];
 ```
