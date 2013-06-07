@@ -37,51 +37,10 @@ A common use case is fetching a node given some lookup object and creating a new
 node = root.fetch({concept: 2, field: 15}, {create: 'condition'})
 ```
 
-### Branches
-
-A branch node is a container for other nodes and defines the logical relationship between those nodes. As stated above, branch nodes come with a `children` collection that contains the initialized nodes contained within the branch. Nodes can be added or removed from the collection using the standard `add` and `remove` methods on the collection.
-
-```coffeescript
-root.children.add(node)
-root.children.remove(node)
-```
-
-### Public vs. Internal Attributes
-
-Each node provides a _dual_ interface for holding internal state for the controls that manipulate them, but must provide a _public_ output when requested to be synced with the server.
-
-```coffeescript
-root.public # the public node of the context root node
-root.public.children # the public children collection (since it's a branch)
-```
-
-The `public` node data is set on construction, when `save` is called on the private node (and is valid), and when the response is returned from the server upon a successful sync. The last point is important to update any server annotations that were may to the nodes.
-
-#### Who Uses What
-
-As a general rule, if a view only needs read-access, the public node should be used. The only state change that can occur on the public node is whether it is enabled. Calling `public.enable()` and `public.disable()` will toggle the internal state and sync with the server.
-
-Here are the list of views that use the internal vs. public nodes:
-
-**Internal**
-
-- `ConceptForm` - gets or creates a branch node for the concept, calls `save` (add/update) or `clear` (remove) and then publishes a sync
-- `FieldForm` - gets or creates a condition node within the concept, if not associated with a concept, the logic is the same as the `ConceptForm`
-- `Control` - listens to and writes to a condition node
-
-**Public**
-
-- `ContextTree` - context tree rendered as a list with natural language describing the conditions
-
 ### Node Types
 
 Below are the supported node types with the required and optional attributes listed. Note, any additional attributes can be added to the node data and will be persisted between client and server. This may be useful if the client has additional state that must be persisted across sessions.
 
-- Condition
-    - required: `operator`, `value`, `field`
-    - optional: `concept`, `nulls`
-- Branch
-    - required: `type`, `children`, `concept`, and either `field` or `concept`
-- Composite
-    - _Note, there is no support yet in Cilantro for constructing composite nodes._
-    - required: `composite`
+- [[Branch Nodes]]
+- [[Condition Nodes]]
+- [[Composite Nodes]]
