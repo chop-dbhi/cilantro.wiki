@@ -82,3 +82,14 @@ The session has been closed. All data for the session has been dereferenced.
 Once the session is opened and views have been initialized, the next step is to define the URL routes. This is a mapping between the URL and a set of views that should be rendered on the page when that URL is navigated to. The `cilantro/main` module comes with a set of [routes](https://github.com/chop-dbhi/cilantro/blob/d09fb6fffccf6e845112e46a4a1220b4d646b8eb/src/js/cilantro/main.js#L119-L136) for the workspace, query, and results pages.
 
 Once the routes have been declared, they are passed in the `session.start()` method to trigger the route for the current URL.
+
+## Data
+
+**Note: These data events are deprecated.**
+
+- `CONCEPT_FOCUS(id)` - The concept identified by `id` has gained focus.
+- `CONTEXT_SYNCED(context, status)` - A context has synced. `status` may be *success* or *error*.
+- `CONTEXT_INVALID(invalidFilters)` - A context is not valid due to one or more filters.
+- `VIEW_SYNCING(view)` - A view is syncing.
+- `VIEW_SYNCED(view, status)` - A view has synced. `status` may be *success* or *error*.
+- `VIEW_CHANGED(view)` - A view changed.
